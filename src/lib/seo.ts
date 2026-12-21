@@ -169,7 +169,6 @@ export function buildArticleSchema(input: ArticleSchemaInput) {
       ? {
           "@type": "Organization",
           name: input.authorName,
-          url: seoConfig.organization.url,
         }
       : {
           "@type": "Person",

@@ -60,17 +60,22 @@ function resolveThumbnail(data: Frontmatter, content: string): string {
   return data.cover ?? data.image ?? data.thumbnail ?? data.coverImage ?? extractFirstImageUrl(content);
 }
 
+const DEFAULT_AI_AUTHOR = "Cipher (AI)";
+
 function toMeta(slug: string, data: Frontmatter, content: string): BlogPostMeta {
+  const aiAuthored = data.aiAuthored === true;
+  const author = data.author?.trim() || (aiAuthored ? DEFAULT_AI_AUTHOR : "Founder Glenn");
+
   return {
     slug,
     title: data.title ?? "Untitled",
     date: data.date ?? "",
     description: data.description ?? "",
-    author: data.author ?? "Founder Glenn",
+    author,
     seoTitle: data.seoTitle,
     seoDescription: data.seoDescription,
     coverImage: resolveThumbnail(data, content),
-    aiAuthored: data.aiAuthored === true,
+    aiAuthored,
   };
 }
 
