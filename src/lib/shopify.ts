@@ -75,6 +75,8 @@ async function storefrontFetch<T>(
     },
     body: JSON.stringify({ query, variables }),
     next: { revalidate: 300 },
+    // Fail fast if the store stalls, so callers fall back to the local catalog instead of hanging the build.
+    signal: AbortSignal.timeout(10_000),
   });
 
   if (!response.ok) {
@@ -369,7 +371,8 @@ export async function hydrateLocalCatalogWithShopify<T extends LocalCatalogItem>
   localItems: T[],
 ): Promise<ShopifyHydrationResult<T>> {
   const categoryResult = await getShopifyProductsByCategory(category);
-  const allProducts = await getAllShopifyProducts();
+  // If the store is unreachable (paused, frozen, network), render the local catalog instead of failing the page.
+  const allProducts = await getAllShopifyProducts().catch(() => [] as ShopifyProductSummary[]);
   const manualMap = SHOPIFY_HANDLE_MAP[category] ?? {};
 
   const mappedHandles = localItems
