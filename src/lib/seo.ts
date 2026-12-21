@@ -45,6 +45,8 @@ export type ArticleSchemaInput = {
   image?: string;
   datePublished?: string;
   dateModified?: string;
+  /** Set only when someone other than Founder Glenn wrote the article (for example an AI author). */
+  authorName?: string;
 };
 
 export type BookSchemaInput = {
@@ -163,11 +165,17 @@ export function buildArticleSchema(input: ArticleSchemaInput) {
     headline: input.headline,
     description: input.description,
     image: resolveOgImage(input.image),
-    author: {
-      "@type": "Person",
-      name: seoConfig.person.name,
-      url: seoConfig.person.url,
-    },
+    author: input.authorName
+      ? {
+          "@type": "Organization",
+          name: input.authorName,
+          url: seoConfig.organization.url,
+        }
+      : {
+          "@type": "Person",
+          name: seoConfig.person.name,
+          url: seoConfig.person.url,
+        },
     publisher: {
       "@type": "Organization",
       name: seoConfig.organization.name,

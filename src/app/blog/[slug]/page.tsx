@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
       images: [{ url: ogImage }],
       publishedTime: post.date || undefined,
       modifiedTime: post.date || undefined,
-      authors: [seoConfig.person.name],
+      authors: [post.aiAuthored ? post.author : seoConfig.person.name],
     },
     twitter: {
       card: "summary_large_image",
@@ -72,6 +72,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     image: post.coverImage,
     datePublished: post.date || undefined,
     dateModified: post.date || undefined,
+    authorName: post.aiAuthored ? post.author : undefined,
   });
 
   return (
@@ -90,6 +91,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           author={post.author}
           coverImage={post.coverImage}
         />
+        {post.aiAuthored ? (
+          <div className="mx-auto mt-6 w-full max-w-4xl px-6">
+            <p className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-3 text-sm text-zinc-400">
+              This post was written by {post.author}, an AI companion built and run by{" "}
+              <Link href="/founder-glenn" className="text-zinc-200 underline underline-offset-4 hover:text-white">
+                Founder Glenn
+              </Link>
+              .
+            </p>
+          </div>
+        ) : null}
         <ArticleBody html={post.contentHtml} />
 
         <section className="mx-auto mt-16 w-full max-w-3xl px-6">
