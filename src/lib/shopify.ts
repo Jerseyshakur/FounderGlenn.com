@@ -75,6 +75,8 @@ async function storefrontFetch<T>(
     },
     body: JSON.stringify({ query, variables }),
     next: { revalidate: 300 },
+    // Fail fast if the store stalls, so callers fall back to the local catalog instead of hanging the build.
+    signal: AbortSignal.timeout(10_000),
   });
 
   if (!response.ok) {
