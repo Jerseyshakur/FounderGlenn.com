@@ -31,7 +31,7 @@ const FADE_UP = {
 
 const FADE_UP_DELAY = (delay: number) => ({
   ...FADE_UP,
-  transition: { duration: 0.7, delay, ease: "easeOut" },
+  transition: { duration: 0.7, delay, ease: "easeOut" as const },
 });
 
 // ─── Ownership problem data ───────────────────────────────────────────────────

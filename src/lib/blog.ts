@@ -18,6 +18,7 @@ type Frontmatter = {
   image?: string;
   thumbnail?: string;
   coverImage?: string;
+  aiAuthored?: boolean;
 };
 
 export type BlogPostMeta = {
@@ -29,6 +30,8 @@ export type BlogPostMeta = {
   seoTitle?: string;
   seoDescription?: string;
   coverImage: string;
+  /** True when the post was written by an AI (for example Cipher). Shows a disclosure and credits the post's own author in SEO data. */
+  aiAuthored: boolean;
 };
 
 export type BlogPost = BlogPostMeta & {
@@ -57,16 +60,22 @@ function resolveThumbnail(data: Frontmatter, content: string): string {
   return data.cover ?? data.image ?? data.thumbnail ?? data.coverImage ?? extractFirstImageUrl(content);
 }
 
+const DEFAULT_AI_AUTHOR = "Cipher (AI)";
+
 function toMeta(slug: string, data: Frontmatter, content: string): BlogPostMeta {
+  const aiAuthored = data.aiAuthored === true;
+  const author = data.author?.trim() || (aiAuthored ? DEFAULT_AI_AUTHOR : "Founder Glenn");
+
   return {
     slug,
     title: data.title ?? "Untitled",
     date: data.date ?? "",
     description: data.description ?? "",
-    author: data.author ?? "Founder Glenn",
+    author,
     seoTitle: data.seoTitle,
     seoDescription: data.seoDescription,
     coverImage: resolveThumbnail(data, content),
+    aiAuthored,
   };
 }
 
