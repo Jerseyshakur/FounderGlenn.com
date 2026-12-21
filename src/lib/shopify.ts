@@ -369,7 +369,8 @@ export async function hydrateLocalCatalogWithShopify<T extends LocalCatalogItem>
   localItems: T[],
 ): Promise<ShopifyHydrationResult<T>> {
   const categoryResult = await getShopifyProductsByCategory(category);
-  const allProducts = await getAllShopifyProducts();
+  // If the store is unreachable (paused, frozen, network), render the local catalog instead of failing the page.
+  const allProducts = await getAllShopifyProducts().catch(() => [] as ShopifyProductSummary[]);
   const manualMap = SHOPIFY_HANDLE_MAP[category] ?? {};
 
   const mappedHandles = localItems
