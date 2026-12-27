@@ -69,6 +69,6 @@ If you can't agree on the numbers, that's a different conversation, and [it goes
 
 For many writers, the check will be small. The MLC says it has already matched [94 percent of 2021 usage](https://www.themlc.com/market-share-our-progress), and that fewer than 5 percent of the recordings still unmatched have earned more than a dollar. The law firm put what was left for January 2021 at just over $6 million as of September 2026, across everybody.
 
-But a missing share doesn't only cost you January 2021. It keeps costing you on every stream until you fix it. A song that's registered correctly gets paid from here on, and looking it up costs nothing.
+But a missing share doesn't only cost you January 2021. It keeps costing you on every stream until you fix it. Once your share is claimed and your recordings are matched to the song, new US streams can pay you, and looking it up costs nothing.
 
 *This is general information, not legal advice. Dates and processing times come from The MLC and the law firm linked above, as I read them on December 27, 2026. Check [The MLC's own page](https://www.themlc.com/marketshare) before you rely on them.*
