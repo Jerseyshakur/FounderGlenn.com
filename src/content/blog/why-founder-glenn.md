@@ -29,4 +29,6 @@ Founder isn't a glorious title. It's a humble one. Being known and being a succe
 
 Only you can determine what you do with the 24 hours you get every day.
 
+Nobody needs to know who I am for me to be Founder Glenn.
+
 — Founder Glenn
