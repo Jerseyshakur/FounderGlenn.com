@@ -1,6 +1,6 @@
 ---
-title: "Why Founder Glenn?"
-date: "2026-12-30"
+title: "She Said Don't No One Know Who Founder Glenn Is but You"
+date: "2026-12-31"
 description: "Why not Shakur? Why not CEO? I chose the name Founder Glenn because words mean something. Names mean something."
 author: "Founder Glenn"
 seoTitle: "Why Founder Glenn? | Founder Glenn"
